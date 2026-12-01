@@ -3,7 +3,8 @@
 #
 # Prereq: sut/build-image.sh <ig-package.tgz> has been run (builds the HAPI image and
 #         build/package/cache, the package cache the runner mounts for igPackage).
-# Output: reports/junit.xml, reports/testreport.json, reports/report.md, reports/run.json
+# Output: reports/junit.xml (one case per test), reports/junit-actions.xml (Frog's own: one case per
+#         action), reports/testreport.json, reports/report.md, reports/run.json, reports/sut.log
 # Exit:   0 if the run COMPLETED and every script succeeded, 1 otherwise
 #         (the runner's HTTP status is 200 even when tests fail, so this script checks it).
 set -euo pipefail
@@ -52,10 +53,11 @@ for i in $(seq 1 360); do   # up to 30 min (first run downloads IG dependencies)
 done
 
 curl -s -m 30 "http://127.0.0.1:$RUNNER_PORT/api/v1/runs/$ID" -o "$OUT/run.json"
-for f in "junit-xml:junit.xml" "testreport-json:testreport.json" "md:report.md"; do
+for f in "junit-xml:junit-actions.xml" "testreport-json:testreport.json" "md:report.md"; do
   curl -s -m 60 "http://127.0.0.1:$RUNNER_PORT/api/v1/runs/$ID/report?format=${f%%:*}" -o "$OUT/${f##*:}" || true
 done
 docker logs "$SUT" > "$OUT/sut.log" 2>&1 || true
+python3 -I scripts/testreport_to_junit.py "$OUT/run.json" "$OUT/junit.xml" --testscript build/bundle/au-encounter-composition-alex-story.json || echo "JUnit conversion failed; see junit-actions.xml" >&2
 
 python3 -I - "$OUT/run.json" "$STATUS" <<'PY'
 import json, sys

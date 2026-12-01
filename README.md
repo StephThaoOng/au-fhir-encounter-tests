@@ -51,7 +51,10 @@ sut/build-image.sh build/ig/package.tgz          # HAPI 7.2.0 + AU Base/Core + t
 scripts/ci-run.sh                                 # exit 0 only if every script passed
 ```
 
-Reports land in `reports/` (`junit.xml`, `testreport.json`, `report.md`, `run.json`, `sut.log`).
-JUnit cases are one per TestScript *action* (operation or assert), not one per test.
+Reports land in `reports/`:
+
+- `junit.xml`: one case per TestScript *test* (plus Setup and Teardown; a `<skipped>` case marks a skipped profile check), made by `scripts/testreport_to_junit.py`.
+- `junit-actions.xml`: Frog's own export, one case per *action* (operation or assert).
+- `testreport.json`, `report.md`, `run.json`, `sut.log`.
 
 `probes/` holds scripts that are **expected to fail** (they prove the profile check really validates).

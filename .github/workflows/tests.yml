@@ -52,7 +52,7 @@ jobs:
             echo
             [ -f reports/report.md ] && sed -n '1,3p' reports/report.md || echo "No report produced."
             echo
-            echo "Full per-action detail: download the \`frog-reports\` artifact (junit.xml, testreport.json, report.md, run.json, sut.log)."
+            echo "Full per-action detail: download the \`frog-reports\` artifact (junit.xml, junit-actions.xml, testreport.json, report.md, run.json, sut.log)."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports
