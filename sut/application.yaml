@@ -1,0 +1,22 @@
+# Overlay on the stock hapiproject/hapi:v7.2.0 configuration.
+# fetchDependencies is false: HAPI 7.2.0 fails to install hl7.fhir.uv.xver-r5.r4
+# (invalid resource ID), a transitive dependency of AU Core.
+hapi:
+  fhir:
+    implementationguides:
+      au_base:
+        name: hl7.fhir.au.base
+        version: 7.0.0-ballot1
+        installMode: STORE_AND_INSTALL
+        fetchDependencies: false
+      au_core:
+        name: hl7.fhir.au.core
+        version: 3.0.0-ballot1
+        installMode: STORE_AND_INSTALL
+        fetchDependencies: false
+      au_encounter:
+        name: hl7.fhir.au.encounter
+        version: 0.0.1
+        packageUrl: file:///app/igs/au-encounter.tgz
+        installMode: STORE_AND_INSTALL
+        fetchDependencies: false

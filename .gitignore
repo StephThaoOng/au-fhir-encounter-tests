@@ -1,0 +1,15 @@
+.cache/
+publisher.jar
+# IG Publisher build artifacts
+output/
+temp/
+template/
+input-cache/
+# IG Publisher's own build-time cache/index files inside local-template/
+local-template/**/.index.json
+local-template/**/.index.db
+
+# Frog / test artefacts
+build/
+reports/
+.frog/

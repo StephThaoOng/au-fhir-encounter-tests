@@ -1,0 +1,64 @@
+name: AU Encounter Record Summary tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ig_package_url:
+        description: "URL of the AU Encounter IG package.tgz to test"
+        required: false
+        default: "https://build.fhir.org/ig/hl7au/au-fhir-encounter/package.tgz"
+
+env:
+  IG_PACKAGE_URL: ${{ inputs.ig_package_url || 'https://build.fhir.org/ig/hl7au/au-fhir-encounter/package.tgz' }}
+  IG_PACKAGE: hl7.fhir.au.encounter#0.0.1
+  TX_SERVER: https://tx.dev.hl7.org.au/fhir
+
+jobs:
+  frog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # IG dependencies (AU Core, AU Base, terminology, extensions) are downloaded by the runner on
+      # first use; cache them so later runs do not repeat a ~4 minute, ~350 MB download.
+      - name: Restore FHIR package cache
+        uses: actions/cache@v4
+        with:
+          path: build/package/cache
+          key: fhir-package-cache-v1-${{ hashFiles('scripts/prepare_ig_package.py') }}
+          restore-keys: fhir-package-cache-v1-
+
+      - name: Download the IG package under test
+        run: |
+          mkdir -p build/ig
+          curl -fsSL "$IG_PACKAGE_URL" -o build/ig/package.tgz
+          tar -xzOf build/ig/package.tgz package/package.json | python3 -I -c "import sys,json;d=json.load(sys.stdin);print(d['name'],d['version'])"
+
+      - name: Build the AU HAPI test image
+        run: sut/build-image.sh build/ig/package.tgz frog-sut-au:dev
+
+      - name: Run the TestScripts with frog-runner
+        run: scripts/ci-run.sh
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## AU Encounter Record Summary tests"
+            echo
+            [ -f reports/report.md ] && sed -n '1,3p' reports/report.md || echo "No report produced."
+            echo
+            echo "Full per-action detail: download the \`frog-reports\` artifact (junit.xml, testreport.json, report.md, run.json, sut.log)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frog-reports
+          path: reports/
+          if-no-files-found: warn

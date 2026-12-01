@@ -1,0 +1,38 @@
+{
+ "resourceType": "TestScript",
+ "id": "probe-neg",
+ "url": "http://example.org/probe-neg",
+ "name": "ProbeNeg",
+ "status": "draft",
+ "profile": [
+  {
+   "id": "encounter-composition",
+   "reference": "http://hl7.org.au/fhir/encounter/StructureDefinition/au-encounter-composition"
+  }
+ ],
+ "fixture": [
+  {
+   "id": "neg",
+   "autocreate": false,
+   "autodelete": false,
+   "resource": {
+    "reference": "../fixtures/negative/Composition-no-encounter-thompson-alex.json"
+   }
+  }
+ ],
+ "test": [
+  {
+   "name": "NegativeFixtureMustFailProfile",
+   "action": [
+    {
+     "assert": {
+      "description": "Negative fixture (no Composition.encounter) conforms? EXPECTED TO FAIL",
+      "warningOnly": false,
+      "validateProfileId": "encounter-composition",
+      "sourceId": "neg"
+     }
+    }
+   ]
+  }
+ ]
+}

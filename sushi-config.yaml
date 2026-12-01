@@ -1,0 +1,24 @@
+id: hl7.fhir.au.encounter.tests
+canonical: http://hl7.org.au/fhir/encounter-tests
+name: AUEncounterRecordSummaryTests
+title: AU Encounter Record Summary Tests
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+# Deliberately no releaseLabel: concrete version prevents "#dev"/"#current" cache checks.
+publisher:
+  name: HL7 Australia
+dependencies:
+  hl7.fhir.au.encounter: 0.0.1
+parameters:
+  autoload-resources: 'true'
+pages:
+  index.md:
+    title: Home
+  test-procedure.md:
+    title: Test Procedure
+  test-targets.md:
+    title: Test Targets
+  test-cases.md:
+    title: Test Cases[IG]

@@ -1,0 +1,1732 @@
+{
+  "resourceType": "TestScript",
+  "id": "au-encounter-composition-alex-story",
+  "url": "http://hl7.org.au/fhir/encounter-tests/TestScript/au-encounter-composition-alex-story",
+  "version": "0.1.0",
+  "name": "AUEncounterCompositionAlexStory",
+  "title": "AU Encounter Record Summary Composition - Alex Story",
+  "status": "draft",
+  "publisher": "HL7 Australia",
+  "description": "Loads the Alex Thompson episode-of-care summary Composition and its 18 referenced resources (hl7au/au-fhir-test-data, connected-care/alex-story), then checks profile declaration, conformance of every resource to its declared profile (validateProfileId) and search.",
+  "profile": [
+    {
+      "id": "encounter-composition",
+      "reference": "http://hl7.org.au/fhir/encounter/StructureDefinition/au-encounter-composition"
+    },
+    {
+      "id": "au-core-organization",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization"
+    },
+    {
+      "id": "au-core-patient",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient"
+    },
+    {
+      "id": "au-core-practitioner",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner"
+    },
+    {
+      "id": "au-core-location",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-location"
+    },
+    {
+      "id": "au-core-practitionerrole",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole"
+    },
+    {
+      "id": "au-core-encounter",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-encounter"
+    },
+    {
+      "id": "au-core-diagnosticreport",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-diagnosticreport"
+    },
+    {
+      "id": "au-core-bloodpressure",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-bloodpressure"
+    },
+    {
+      "id": "au-core-bodyweight",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-bodyweight"
+    },
+    {
+      "id": "au-core-heartrate",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-heartrate"
+    },
+    {
+      "id": "au-servicerequest",
+      "reference": "http://hl7.org.au/fhir/StructureDefinition/au-servicerequest"
+    },
+    {
+      "id": "au-core-condition",
+      "reference": "http://hl7.org.au/fhir/core/StructureDefinition/au-core-condition"
+    }
+  ],
+  "fixture": [
+    {
+      "id": "fx-organization-ashfield-private-clinic",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Organization-ashfield-private-clinic.json"
+      }
+    },
+    {
+      "id": "fx-organization-bathurst-medical-centre",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Organization-bathurst-medical-centre.json"
+      }
+    },
+    {
+      "id": "fx-organization-bathurst-pathology",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Organization-bathurst-pathology.json"
+      }
+    },
+    {
+      "id": "fx-patient-thompson-alex",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Patient-thompson-alex.json"
+      }
+    },
+    {
+      "id": "fx-practitioner-chen-emily",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Practitioner-chen-emily.json"
+      }
+    },
+    {
+      "id": "fx-practitioner-lee-chris",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Practitioner-lee-chris.json"
+      }
+    },
+    {
+      "id": "fx-location-ashfield-private-clinic",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Location-ashfield-private-clinic.json"
+      }
+    },
+    {
+      "id": "fx-location-bathurst-medical-centre",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Location-bathurst-medical-centre.json"
+      }
+    },
+    {
+      "id": "fx-practitionerrole-generalpractitioner-lee-chris",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/PractitionerRole-generalpractitioner-lee-chris.json"
+      }
+    },
+    {
+      "id": "fx-practitionerrole-obstetrician-chen-emily",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/PractitionerRole-obstetrician-chen-emily.json"
+      }
+    },
+    {
+      "id": "fx-encounter-gpconsultation-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Encounter-gpconsultation-thompson-alex-20251009.json"
+      }
+    },
+    {
+      "id": "fx-servicerequest-cervicalscreening-thompson-alex-20250930",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/ServiceRequest-cervicalscreening-thompson-alex-20250930.json"
+      }
+    },
+    {
+      "id": "fx-diagnosticreport-hpvpathology-thompson-alex-20251008",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/DiagnosticReport-hpvpathology-thompson-alex-20251008.json"
+      }
+    },
+    {
+      "id": "fx-observation-bloodpressure-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Observation-bloodpressure-thompson-alex-20251009.json"
+      }
+    },
+    {
+      "id": "fx-observation-bodyweight-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Observation-bodyweight-thompson-alex-20251009.json"
+      }
+    },
+    {
+      "id": "fx-observation-heartrate-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Observation-heartrate-thompson-alex-20251009.json"
+      }
+    },
+    {
+      "id": "fx-servicerequest-referral-gynaecologist-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/ServiceRequest-referral-gynaecologist-thompson-alex-20251009.json"
+      }
+    },
+    {
+      "id": "fx-condition-highriskhpv-thompson-alex",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Condition-highriskhpv-thompson-alex.json"
+      }
+    },
+    {
+      "id": "fx-composition-episodeofcaresummary-thompson-alex-20251009",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "../../fixtures/alex-story/Composition-episodeofcaresummary-thompson-alex-20251009.json"
+      }
+    }
+  ],
+  "setup": {
+    "action": [
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Composition",
+          "params": "/episodeofcaresummary-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Condition",
+          "params": "/highriskhpv-thompson-alex"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "ServiceRequest",
+          "params": "/referral-gynaecologist-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/heartrate-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/bodyweight-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/bloodpressure-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "DiagnosticReport",
+          "params": "/hpvpathology-thompson-alex-20251008"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "ServiceRequest",
+          "params": "/cervicalscreening-thompson-alex-20250930"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Encounter",
+          "params": "/gpconsultation-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "PractitionerRole",
+          "params": "/obstetrician-chen-emily"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "PractitionerRole",
+          "params": "/generalpractitioner-lee-chris"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Location",
+          "params": "/bathurst-medical-centre"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Location",
+          "params": "/ashfield-private-clinic"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Practitioner",
+          "params": "/lee-chris"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Practitioner",
+          "params": "/chen-emily"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Patient",
+          "params": "/thompson-alex"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-pathology"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-medical-centre"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/ashfield-private-clinic"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Organization",
+          "params": "/ashfield-private-clinic",
+          "sourceId": "fx-organization-ashfield-private-clinic"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Organization/ashfield-private-clinic: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-medical-centre",
+          "sourceId": "fx-organization-bathurst-medical-centre"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Organization/bathurst-medical-centre: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-pathology",
+          "sourceId": "fx-organization-bathurst-pathology"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Organization/bathurst-pathology: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Patient",
+          "params": "/thompson-alex",
+          "sourceId": "fx-patient-thompson-alex"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Patient/thompson-alex: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Practitioner",
+          "params": "/chen-emily",
+          "sourceId": "fx-practitioner-chen-emily"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Practitioner/chen-emily: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Practitioner",
+          "params": "/lee-chris",
+          "sourceId": "fx-practitioner-lee-chris"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Practitioner/lee-chris: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Location",
+          "params": "/ashfield-private-clinic",
+          "sourceId": "fx-location-ashfield-private-clinic"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Location/ashfield-private-clinic: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Location",
+          "params": "/bathurst-medical-centre",
+          "sourceId": "fx-location-bathurst-medical-centre"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Location/bathurst-medical-centre: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "PractitionerRole",
+          "params": "/generalpractitioner-lee-chris",
+          "sourceId": "fx-practitionerrole-generalpractitioner-lee-chris"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load PractitionerRole/generalpractitioner-lee-chris: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "PractitionerRole",
+          "params": "/obstetrician-chen-emily",
+          "sourceId": "fx-practitionerrole-obstetrician-chen-emily"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load PractitionerRole/obstetrician-chen-emily: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Encounter",
+          "params": "/gpconsultation-thompson-alex-20251009",
+          "sourceId": "fx-encounter-gpconsultation-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Encounter/gpconsultation-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "ServiceRequest",
+          "params": "/cervicalscreening-thompson-alex-20250930",
+          "sourceId": "fx-servicerequest-cervicalscreening-thompson-alex-20250930"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load ServiceRequest/cervicalscreening-thompson-alex-20250930: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "DiagnosticReport",
+          "params": "/hpvpathology-thompson-alex-20251008",
+          "sourceId": "fx-diagnosticreport-hpvpathology-thompson-alex-20251008"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load DiagnosticReport/hpvpathology-thompson-alex-20251008: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Observation",
+          "params": "/bloodpressure-thompson-alex-20251009",
+          "sourceId": "fx-observation-bloodpressure-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Observation/bloodpressure-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Observation",
+          "params": "/bodyweight-thompson-alex-20251009",
+          "sourceId": "fx-observation-bodyweight-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Observation/bodyweight-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Observation",
+          "params": "/heartrate-thompson-alex-20251009",
+          "sourceId": "fx-observation-heartrate-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Observation/heartrate-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "ServiceRequest",
+          "params": "/referral-gynaecologist-thompson-alex-20251009",
+          "sourceId": "fx-servicerequest-referral-gynaecologist-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load ServiceRequest/referral-gynaecologist-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Condition",
+          "params": "/highriskhpv-thompson-alex",
+          "sourceId": "fx-condition-highriskhpv-thompson-alex"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Condition/highriskhpv-thompson-alex: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "update"
+          },
+          "resource": "Composition",
+          "params": "/episodeofcaresummary-thompson-alex-20251009",
+          "sourceId": "fx-composition-episodeofcaresummary-thompson-alex-20251009"
+        }
+      },
+      {
+        "assert": {
+          "description": "Load Composition/episodeofcaresummary-thompson-alex-20251009: expect 201 Created",
+          "warningOnly": false,
+          "responseCode": "201"
+        }
+      }
+    ]
+  },
+  "test": [
+    {
+      "name": "StoredComposition",
+      "description": "The Alex Thompson Composition is stored and declares the AU Encounter Record Summary Composition profile, with Composition.encounter populated.",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Composition",
+            "params": "/episodeofcaresummary-thompson-alex-20251009",
+            "responseId": "comp"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Declares the AU Encounter Record Summary Composition profile",
+            "warningOnly": false,
+            "expression": "meta.profile.where($this = 'http://hl7.org.au/fhir/encounter/StructureDefinition/au-encounter-composition').exists()",
+            "sourceId": "comp"
+          }
+        },
+        {
+          "assert": {
+            "description": "Composition.encounter is present",
+            "warningOnly": false,
+            "expression": "encounter.exists()",
+            "sourceId": "comp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsToEncounterProfile",
+      "description": "The stored Composition conforms to au-encounter-composition (Frog validateProfileId; run with igPackage=hl7.fhir.au.encounter#0.0.1).",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Composition",
+            "params": "/episodeofcaresummary-thompson-alex-20251009",
+            "responseId": "compValidate"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to AU Encounter Record Summary Composition",
+            "warningOnly": false,
+            "validateProfileId": "encounter-composition"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SearchByPatientAndEncounter",
+      "description": "The Composition can be found by patient and by encounter.",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Composition",
+            "params": "?patient=thompson-alex",
+            "responseId": "byPatient"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Found by patient",
+            "warningOnly": false,
+            "expression": "entry.resource.ofType(Composition).where(id = 'episodeofcaresummary-thompson-alex-20251009').exists()",
+            "sourceId": "byPatient"
+          }
+        },
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Composition",
+            "params": "?encounter=gpconsultation-thompson-alex-20251009",
+            "responseId": "byEncounter"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Found by encounter",
+            "warningOnly": false,
+            "expression": "entry.resource.ofType(Composition).where(id = 'episodeofcaresummary-thompson-alex-20251009').exists()",
+            "sourceId": "byEncounter"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsOrganization-ashfield-private-clinic",
+      "description": "Stored Organization/ashfield-private-clinic conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Organization",
+            "params": "/ashfield-private-clinic",
+            "responseId": "r-organization-ashfield-private-clinic"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-organization",
+            "warningOnly": false,
+            "validateProfileId": "au-core-organization"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsOrganization-bathurst-medical-centre",
+      "description": "Stored Organization/bathurst-medical-centre conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Organization",
+            "params": "/bathurst-medical-centre",
+            "responseId": "r-organization-bathurst-medical-centre"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-organization",
+            "warningOnly": false,
+            "validateProfileId": "au-core-organization"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsOrganization-bathurst-pathology",
+      "description": "Stored Organization/bathurst-pathology conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Organization",
+            "params": "/bathurst-pathology",
+            "responseId": "r-organization-bathurst-pathology"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-organization",
+            "warningOnly": false,
+            "validateProfileId": "au-core-organization"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsPatient-thompson-alex",
+      "description": "Stored Patient/thompson-alex conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Patient",
+            "params": "/thompson-alex",
+            "responseId": "r-patient-thompson-alex"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-patient",
+            "warningOnly": false,
+            "validateProfileId": "au-core-patient"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsPractitioner-chen-emily",
+      "description": "Stored Practitioner/chen-emily conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Practitioner",
+            "params": "/chen-emily",
+            "responseId": "r-practitioner-chen-emily"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-practitioner",
+            "warningOnly": false,
+            "validateProfileId": "au-core-practitioner"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsPractitioner-lee-chris",
+      "description": "Stored Practitioner/lee-chris conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Practitioner",
+            "params": "/lee-chris",
+            "responseId": "r-practitioner-lee-chris"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-practitioner",
+            "warningOnly": false,
+            "validateProfileId": "au-core-practitioner"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsLocation-ashfield-private-clinic",
+      "description": "Stored Location/ashfield-private-clinic conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-location",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Location",
+            "params": "/ashfield-private-clinic",
+            "responseId": "r-location-ashfield-private-clinic"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-location",
+            "warningOnly": false,
+            "validateProfileId": "au-core-location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsLocation-bathurst-medical-centre",
+      "description": "Stored Location/bathurst-medical-centre conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-location",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Location",
+            "params": "/bathurst-medical-centre",
+            "responseId": "r-location-bathurst-medical-centre"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-location",
+            "warningOnly": false,
+            "validateProfileId": "au-core-location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsPractitionerRole-generalpractitioner-lee-chris",
+      "description": "Stored PractitionerRole/generalpractitioner-lee-chris conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "PractitionerRole",
+            "params": "/generalpractitioner-lee-chris",
+            "responseId": "r-practitionerrole-generalpractitioner-lee-chris"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-practitionerrole",
+            "warningOnly": false,
+            "validateProfileId": "au-core-practitionerrole"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsPractitionerRole-obstetrician-chen-emily",
+      "description": "Stored PractitionerRole/obstetrician-chen-emily conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "PractitionerRole",
+            "params": "/obstetrician-chen-emily",
+            "responseId": "r-practitionerrole-obstetrician-chen-emily"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-practitionerrole",
+            "warningOnly": false,
+            "validateProfileId": "au-core-practitionerrole"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsEncounter-gpconsultation-thompson-alex-20251009",
+      "description": "Stored Encounter/gpconsultation-thompson-alex-20251009 conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-encounter",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Encounter",
+            "params": "/gpconsultation-thompson-alex-20251009",
+            "responseId": "r-encounter-gpconsultation-thompson-alex-20251009"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-encounter",
+            "warningOnly": false,
+            "validateProfileId": "au-core-encounter"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoredServiceRequest-cervicalscreening-thompson-alex-20250930",
+      "description": "Stored ServiceRequest/cervicalscreening-thompson-alex-20250930 is readable. Profile check SKIPPED for http://hl7.org.au/fhir/ereq/StructureDefinition/au-erequesting-servicerequest-path: AU eRequesting is not loaded by igPackage hl7.fhir.au.encounter#0.0.1.",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "ServiceRequest",
+            "params": "/cervicalscreening-thompson-alex-20250930",
+            "responseId": "r-servicerequest-cervicalscreening-thompson-alex-20250930"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsDiagnosticReport-hpvpathology-thompson-alex-20251008",
+      "description": "Stored DiagnosticReport/hpvpathology-thompson-alex-20251008 conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-diagnosticreport",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "DiagnosticReport",
+            "params": "/hpvpathology-thompson-alex-20251008",
+            "responseId": "r-diagnosticreport-hpvpathology-thompson-alex-20251008"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-diagnosticreport",
+            "warningOnly": false,
+            "validateProfileId": "au-core-diagnosticreport"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsObservation-bloodpressure-thompson-alex-20251009",
+      "description": "Stored Observation/bloodpressure-thompson-alex-20251009 conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-bloodpressure",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Observation",
+            "params": "/bloodpressure-thompson-alex-20251009",
+            "responseId": "r-observation-bloodpressure-thompson-alex-20251009"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-bloodpressure",
+            "warningOnly": false,
+            "validateProfileId": "au-core-bloodpressure"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsObservation-bodyweight-thompson-alex-20251009",
+      "description": "Stored Observation/bodyweight-thompson-alex-20251009 conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-bodyweight",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Observation",
+            "params": "/bodyweight-thompson-alex-20251009",
+            "responseId": "r-observation-bodyweight-thompson-alex-20251009"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-bodyweight",
+            "warningOnly": false,
+            "validateProfileId": "au-core-bodyweight"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsObservation-heartrate-thompson-alex-20251009",
+      "description": "Stored Observation/heartrate-thompson-alex-20251009 conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-heartrate",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Observation",
+            "params": "/heartrate-thompson-alex-20251009",
+            "responseId": "r-observation-heartrate-thompson-alex-20251009"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-heartrate",
+            "warningOnly": false,
+            "validateProfileId": "au-core-heartrate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsServiceRequest-referral-gynaecologist-thompson-alex-20251009",
+      "description": "Stored ServiceRequest/referral-gynaecologist-thompson-alex-20251009 conforms to http://hl7.org.au/fhir/StructureDefinition/au-servicerequest",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "ServiceRequest",
+            "params": "/referral-gynaecologist-thompson-alex-20251009",
+            "responseId": "r-servicerequest-referral-gynaecologist-thompson-alex-20251009"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-servicerequest",
+            "warningOnly": false,
+            "validateProfileId": "au-servicerequest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ConformsCondition-highriskhpv-thompson-alex",
+      "description": "Stored Condition/highriskhpv-thompson-alex conforms to http://hl7.org.au/fhir/core/StructureDefinition/au-core-condition",
+      "action": [
+        {
+          "operation": {
+            "encodeRequestUrl": true,
+            "accept": "json",
+            "type": {
+              "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Condition",
+            "params": "/highriskhpv-thompson-alex",
+            "responseId": "r-condition-highriskhpv-thompson-alex"
+          }
+        },
+        {
+          "assert": {
+            "description": "Expect 200 OK",
+            "warningOnly": false,
+            "responseCode": "200"
+          }
+        },
+        {
+          "assert": {
+            "description": "Conforms to au-core-condition",
+            "warningOnly": false,
+            "validateProfileId": "au-core-condition"
+          }
+        }
+      ]
+    }
+  ],
+  "teardown": {
+    "action": [
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Composition",
+          "params": "/episodeofcaresummary-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Condition",
+          "params": "/highriskhpv-thompson-alex"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "ServiceRequest",
+          "params": "/referral-gynaecologist-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/heartrate-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/bodyweight-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Observation",
+          "params": "/bloodpressure-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "DiagnosticReport",
+          "params": "/hpvpathology-thompson-alex-20251008"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "ServiceRequest",
+          "params": "/cervicalscreening-thompson-alex-20250930"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Encounter",
+          "params": "/gpconsultation-thompson-alex-20251009"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "PractitionerRole",
+          "params": "/obstetrician-chen-emily"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "PractitionerRole",
+          "params": "/generalpractitioner-lee-chris"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Location",
+          "params": "/bathurst-medical-centre"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Location",
+          "params": "/ashfield-private-clinic"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Practitioner",
+          "params": "/lee-chris"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Practitioner",
+          "params": "/chen-emily"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Patient",
+          "params": "/thompson-alex"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-pathology"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/bathurst-medical-centre"
+        }
+      },
+      {
+        "operation": {
+          "encodeRequestUrl": true,
+          "type": {
+            "system": "http://terminology.hl7.org/CodeSystem/testscript-operation-codes",
+            "code": "delete"
+          },
+          "resource": "Organization",
+          "params": "/ashfield-private-clinic"
+        }
+      }
+    ]
+  }
+}
